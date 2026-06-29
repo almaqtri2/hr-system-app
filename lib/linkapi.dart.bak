@@ -1,0 +1,43 @@
+import 'package:get/get.dart';
+import 'package:bsys_hr_app/core/services/services.dart';
+
+class AppApiLinkes {
+  // read server path from shared preferences (MyServices). If not set, fallback to default.
+  static String get serverPath {
+    try {
+      final myServices = Get.find<MyServices>();
+      String? saved = myServices.sharedPreferences.getString('serverLink');
+      if (saved == null || saved.isEmpty) {
+        return "http://10.0.2.2/bsys_hr";
+      }
+      return saved;
+    } catch (e) {
+      return "http://10.0.2.2/bsys_hr";
+    }
+  }
+
+  // check connection
+  static String get checkConnection => "${serverPath}/connectionSetting.php";
+  static String get login => "${serverPath}/login.php";
+
+  // reset password
+  static String get checkEmail => "${serverPath}/ResetPassword/checkEmail.php";
+  static String get reSendCode => "${serverPath}/ResetPassword/reSendCode.php";
+  static String get checkVerfiyCode => "${serverPath}/ResetPassword/verfiyCode.php";
+  static String get resetPass => "${serverPath}/ResetPassword/resetPassword.php";
+
+  // Permissions Links
+  static String get test => "${serverPath}/Permissions/perRequests.php";
+  static String get addPermission => "${serverPath}/Permissions/PermissionRequest.php";
+  static String get editPermission => "${serverPath}/Permissions/editPermissionRequest.php";
+  static String get removePermission => "${serverPath}/Permissions/removePermission.php";
+
+  // Leaves Links
+  static String get leavesTypes => "${serverPath}/Leaves/leaveRequest.php";
+  static String get addLeave => "${serverPath}/Leaves/addLeaveRequest.php";
+  static String get editLeave => "${serverPath}/Leaves/editLeaveRequest.php";
+  static String get empLeavesRptData => "${serverPath}/Leaves/showLeaves.php";
+  static String get empLeaveRequestRptData => "${serverPath}/Leaves/showLeavesRequest.php";
+  static String get deleteEmpLeavesRequest => "${serverPath}/Leaves/removeLeaveRequest.php";
+  static String get empLeavesBalanceRptData => "${serverPath}/Leaves/leavesBalanceRpt.php";
+}
